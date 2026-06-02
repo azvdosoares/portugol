@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atividade de Portugol - Algoritmos Sequenciais</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f6f9;
+    color:#333;
+    line-height:1.6;
+
+    -webkit-user-select:none;
+    -moz-user-select:none;
+    -ms-user-select:none;
+    user-select:none;
+
+    -webkit-touch-callout:none;
+    -webkit-user-drag:none;
+}
+
+header{
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:20px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.container{
+    width:95%;
+    max-width:1400px;
+    margin:auto;
+    padding:20px;
+}
+
+.info{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.questao{
+    background:white;
+    border-left:6px solid #003366;
+    padding:15px;
+    margin-bottom:12px;
+    border-radius:8px;
+    box-shadow:0 1px 4px rgba(0,0,0,0.1);
+}
+
+.questao:hover{
+    transform:scale(1.01);
+    transition:0.2s;
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+h2{
+    color:#003366;
+    margin-bottom:10px;
+}
+
+ul{
+    margin-left:20px;
+}
+
+textarea{
+    width:100%;
+    height:250px;
+    margin-top:15px;
+    padding:10px;
+    resize:none;
+    border:2px solid #003366;
+    border-radius:8px;
+    font-size:16px;
+}
+
+footer{
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:30px;
+}
+
+.aviso{
+    background:#fff3cd;
+    border:1px solid #ffeeba;
+    color:#856404;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:20px;
+}
+
+</style>
+
+<script>
+
+// Bloqueio botão direito
+document.addEventListener("contextmenu", e => e.preventDefault());
+
+// Bloqueio copiar
+document.addEventListener("copy", e => {
+    e.preventDefault();
+    alert("Copiar não é permitido.");
+});
+
+// Bloqueio colar
+document.addEventListener("paste", e => {
+    e.preventDefault();
+    alert("Colar não é permitido.");
+});
+
+// Bloqueio recortar
+document.addEventListener("cut", e => {
+    e.preventDefault();
+});
+
+// Bloqueio seleção
+document.addEventListener("selectstart", e => {
+    e.preventDefault();
+});
+
+// Bloqueio arrastar
+document.addEventListener("dragstart", e => {
+    e.preventDefault();
+});
+
+// Atalhos
+document.addEventListener("keydown", function(e){
+
+    if(
+        e.key === "F12" ||
+
+        (e.ctrlKey && e.shiftKey && e.key === "I") ||
+        (e.ctrlKey && e.shiftKey && e.key === "J") ||
+        (e.ctrlKey && e.shiftKey && e.key === "C") ||
+
+        (e.ctrlKey && e.key.toLowerCase() === "u") ||
+        (e.ctrlKey && e.key.toLowerCase() === "c") ||
+        (e.ctrlKey && e.key.toLowerCase() === "v") ||
+        (e.ctrlKey && e.key.toLowerCase() === "x") ||
+        (e.ctrlKey && e.key.toLowerCase() === "a") ||
+        (e.ctrlKey && e.key.toLowerCase() === "s") ||
+        (e.ctrlKey && e.key.toLowerCase() === "p")
+    ){
+        e.preventDefault();
+        return false;
+    }
+
+});
+
+// Detecção simples de DevTools
+setInterval(function(){
+
+    if(
+        window.outerWidth - window.innerWidth > 180 ||
+        window.outerHeight - window.innerHeight > 180
+    ){
+        document.body.innerHTML = `
+        <div style="text-align:center;padding:100px;font-family:Arial;">
+            <h1>Acesso Bloqueado</h1>
+            <h2>Ferramentas de desenvolvedor detectadas.</h2>
+        </div>`;
+    }
+
+},1000);
+
+</script>
+
+</head>
+<body>
+
+<header>
+    <h1>ATIVIDADE DE PORTUGOL</h1>
+    <h3>31 Questões de Algoritmos Sequenciais</h3>
+    <h3>JÉFFERSON AZEVEDO</h3>
+</header>
+
+<div class="container">
+
+<div class="aviso">
+<b>Instruções:</b><br>
+Todos os exercícios devem ser resolvidos em Portugol,atividades que utilizem, o mesmo
+raciocinio, não serão consideradas, todas terão a nota = a zero. 
+<br>
+</div>
+
+<div class="info">
+<h2>Conteúdo Avaliado</h2>
+<ul>
+<li>Entrada de dados</li>
+<li>Processamento matemático</li>
+<li>Saída de dados</li>
+<li>Algoritmos sequenciais</li>
+<li>Pergunta e resposta</li>
+<li>Postar com visto e nome em todas as folhas</li>
+<li>Pode utilizar o lap top mais a atividade deverá ser entregue por escrito.</li>
+</ul>
+</div>
+
+<h2>Questões</h2>
+
+<div class="questao"><b>1.</b> Ler dois números e mostrar a soma.</div>
+<div class="questao"><b>2.</b> Ler dois números e mostrar a subtração.</div>
+<div class="questao"><b>3.</b> Ler dois números e mostrar a multiplicação.</div>
+<div class="questao"><b>4.</b> Ler dois números e mostrar a divisão.</div>
+<div class="questao"><b>5.</b> Ler três números e calcular a soma.</div>
+<div class="questao"><b>6.</b> Ler quatro números e calcular a média.</div>
+<div class="questao"><b>7.</b> Calcular acréscimo de 10% sobre um produto.</div>
+<div class="questao"><b>8.</b> Calcular desconto de 15% sobre um produto.</div>
+<div class="questao"><b>9.</b> Calcular aumento de 8% sobre um salário.</div>
+<div class="questao"><b>10.</b> Calcular desconto de 5% sobre um salário.</div>
+<div class="questao"><b>11.</b> Calcular área de um retângulo.</div>
+<div class="questao"><b>12.</b> Calcular área de um quadrado.</div>
+<div class="questao"><b>13.</b> Calcular área de um círculo utilizando π=3,14.</div>
+<div class="questao"><b>14.</b> Calcular volume de uma caixa.</div>
+<div class="questao"><b>15.</b> Calcular consumo médio de combustível.</div>
+<div class="questao"><b>16.</b> Converter idade em anos para meses.</div>
+<div class="questao"><b>17.</b> Converter idade em anos para dias.</div>
+<div class="questao"><b>18.</b> Converter Celsius para Fahrenheit.</div>
+<div class="questao"><b>19.</b> Converter Fahrenheit para Celsius.</div>
+<div class="questao"><b>20.</b> Converter reais para dólares utilizando cotação fixa.</div>
+<div class="questao"><b>21.</b> Calcular salário baseado em horas trabalhadas.</div>
+<div class="questao"><b>22.</b> Converter reais para Peso Chileno.</div>
+<div class="questao"><b>23.</b> Calcular preço de venda com lucro.</div>
+<div class="questao"><b>24.</b> Calcular área de um terreno.</div>
+<div class="questao"><b>25.</b> Calcular valor de abastecimento.</div>
+<div class="questao"><b>26.</b> Calcular o valor a ser pago de acordo com o peso do produto, o usuario deve inserir o valor do produto e o peso, o programa deve apresentar o valor final.</div>
+<div class="questao"><b>27.</b> Calcular juros simples.</div>
+<div class="questao"><b>28.</b> Calcular IMC.</div>
+<div class="questao"><b>29.</b> Calcular o valor a ser pago de acordo com  a área quadrada do ambiente, o usuario inseri dois valores, o programa mostra o valor final,considerando cada metro quadrado R$4,50 .</div>
+<div class="questao"><b>30.</b> Calcular o valor a ser pago de acordo com o Km, rodado onde cada Km vale R$3,81.</div>
+<div class="questao"><b>31.</b> Calcular volume de um galpão.</div>
+
+
+
+</div>
+
+<footer>
+JÉFFERSON AZEVEDO | Atividade de Programação em Portugol | 31 Questões
+</footer>
+
+</body>
+</html>
